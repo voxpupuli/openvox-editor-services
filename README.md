@@ -12,6 +12,8 @@ The internal `Puppet` Ruby namespace and `puppet/*` protocol methods are retaine
     - [How to run the Language Server in Production](#how-to-run-the-language-server-in-production)
     - [Command line arguments](#command-line-arguments)
     - [Resource attribute completion](#resource-attribute-completion)
+    - [emacs](#emacs-configuration)
+    - [neovim](#neovim-configuration)
   - [Language Server Sidecar](#language-server-sidecar)
     - [How to run the Language Server Sidecar for Development](#how-to-run-the-language-server-sidecar-for-development)
     - [Example usage](#example-usage)
@@ -153,6 +155,28 @@ Resource attribute completion aligns hashrockets to the longest attribute name i
 The alignment padding is capped at 999 characters (`MAX_ATTRIBUTE_PADDING`) because OpenVox/Puppet does not limit identifier length.
 This bounds memory and CPU use for pathological manifests and for client-supplied completion data.
 Attributes longer than the cap are inserted without extra alignment padding.
+
+### Emacs Configuration
+
+```elisp
+(use-package puppet-mode
+  :mode "\\.pp\\'"
+  :hook (puppet-mode . eglot-ensure)
+  :config
+  (add-to-list 'eglot-server-programs
+               '(puppet-mode . ("openvox-languageserver" "--stdio"))))
+```
+
+### neovim Configuration
+
+```lua
+vim.lsp.config['openvox_ls'] = {
+  cmd = { 'openvox-languageserver', '--stdio' },
+  filetypes = { 'puppet' },
+  root_markers = { { 'Puppetfile', 'metadata.json' }, '.git' },
+}
+vim.lsp.enable('openvox_ls')
+```
 
 ## Language Server Sidecar
 
