@@ -1,8 +1,8 @@
 # Changelog
 
-## [4.0.2](https://github.com/voxpupuli/openvox-editor-services/tree/4.0.2) (2026-11-30)
+## [4.0.3](https://github.com/voxpupuli/openvox-editor-services/tree/4.0.3) (2026-11-30)
 
-[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/v4.0.1...4.0.2)
+[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/v4.0.1...4.0.3)
 
 **Implemented enhancements:**
 
