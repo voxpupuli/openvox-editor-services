@@ -1,8 +1,26 @@
 # Changelog
 
-## [4.0.1](https://github.com/voxpupuli/openvox-editor-services/tree/4.0.1) (2026-11-09)
+## [4.0.2](https://github.com/voxpupuli/openvox-editor-services/tree/4.0.2) (2026-11-30)
 
-[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/v4.0.0...4.0.1)
+[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/v4.0.1...4.0.2)
+
+**Implemented enhancements:**
+
+- Add documentation for neovim and emacs [\#108](https://github.com/voxpupuli/openvox-editor-services/pull/108) ([sebastianrakel](https://github.com/sebastianrakel))
+
+**Fixed bugs:**
+
+- Add files from root \(openvox-languageserver, openvox-languageserver-sidecar, ...\) also to the resulting gem [\#107](https://github.com/voxpupuli/openvox-editor-services/pull/107) ([sebastianrakel](https://github.com/sebastianrakel))
+- ﻿Report parser validation errors as diagnostics and stop linter failures erasing files [\#93](https://github.com/voxpupuli/openvox-editor-services/pull/93) ([jay7x](https://github.com/jay7x))
+- fix: update compile command [\#91](https://github.com/voxpupuli/openvox-editor-services/pull/91) ([rwaffen](https://github.com/rwaffen))
+
+**Merged pull requests:**
+
+- ci: --merge, --rebase, or --squash required when not running interactively [\#103](https://github.com/voxpupuli/openvox-editor-services/pull/103) ([rwaffen](https://github.com/rwaffen))
+
+## [v4.0.1](https://github.com/voxpupuli/openvox-editor-services/tree/v4.0.1) (2026-11-09)
+
+[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/v4.0.0...v4.0.1)
 
 **Fixed bugs:**
 
