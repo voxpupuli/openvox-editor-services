@@ -1,8 +1,26 @@
 # Changelog
 
-## [4.0.1](https://github.com/voxpupuli/openvox-editor-services/tree/4.0.1) (2026-11-09)
+## [4.1.0](https://github.com/voxpupuli/openvox-editor-services/tree/4.1.0) (2026-11-30)
 
-[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/v4.0.0...4.0.1)
+[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/v4.0.1...4.1.0)
+
+**Implemented enhancements:**
+
+- Add documentation for neovim and emacs [\#108](https://github.com/voxpupuli/openvox-editor-services/pull/108) ([sebastianrakel](https://github.com/sebastianrakel))
+
+**Fixed bugs:**
+
+- Add files from root \(openvox-languageserver, openvox-languageserver-sidecar, ...\) also to the resulting gem [\#107](https://github.com/voxpupuli/openvox-editor-services/pull/107) ([sebastianrakel](https://github.com/sebastianrakel))
+- ﻿Report parser validation errors as diagnostics and stop linter failures erasing files [\#93](https://github.com/voxpupuli/openvox-editor-services/pull/93) ([jay7x](https://github.com/jay7x))
+- fix: update compile command [\#91](https://github.com/voxpupuli/openvox-editor-services/pull/91) ([rwaffen](https://github.com/rwaffen))
+
+**Merged pull requests:**
+
+- ci: --merge, --rebase, or --squash required when not running interactively [\#103](https://github.com/voxpupuli/openvox-editor-services/pull/103) ([rwaffen](https://github.com/rwaffen))
+
+## [v4.0.1](https://github.com/voxpupuli/openvox-editor-services/tree/v4.0.1) (2026-11-09)
+
+[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/v4.0.0...v4.0.1)
 
 **Fixed bugs:**
 
@@ -221,23 +239,15 @@
 
 ## [0.7.1](https://github.com/voxpupuli/openvox-editor-services/tree/0.7.1) (2017-09-20)
 
-[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/0.6.0...0.7.1)
-
-## [0.6.0](https://github.com/voxpupuli/openvox-editor-services/tree/0.6.0) (2017-07-21)
-
-[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/0.5.0...0.6.0)
+[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/0.5.0...0.7.1)
 
 ## [0.5.0](https://github.com/voxpupuli/openvox-editor-services/tree/0.5.0) (2017-07-21)
 
-[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/0.4.6...0.5.0)
+[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/0.6.0...0.5.0)
 
-## [0.4.6](https://github.com/voxpupuli/openvox-editor-services/tree/0.4.6) (2017-06-16)
+## [0.6.0](https://github.com/voxpupuli/openvox-editor-services/tree/0.6.0) (2017-07-21)
 
-[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/0.4.5...0.4.6)
-
-## [0.4.5](https://github.com/voxpupuli/openvox-editor-services/tree/0.4.5) (2017-06-16)
-
-[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/0.4.0...0.4.5)
+[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/0.4.0...0.6.0)
 
 ## [0.4.0](https://github.com/voxpupuli/openvox-editor-services/tree/0.4.0) (2017-06-16)
 
@@ -245,7 +255,15 @@
 
 ## [0.4.2](https://github.com/voxpupuli/openvox-editor-services/tree/0.4.2) (2017-06-16)
 
-[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/804559931cdefe5364e463ee904f68c1a8d7ed39...0.4.2)
+[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/0.4.5...0.4.2)
+
+## [0.4.5](https://github.com/voxpupuli/openvox-editor-services/tree/0.4.5) (2017-06-16)
+
+[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/0.4.6...0.4.5)
+
+## [0.4.6](https://github.com/voxpupuli/openvox-editor-services/tree/0.4.6) (2017-06-16)
+
+[Full Changelog](https://github.com/voxpupuli/openvox-editor-services/compare/804559931cdefe5364e463ee904f68c1a8d7ed39...0.4.6)
 
 
 
