@@ -243,6 +243,26 @@ module PuppetLanguageServer
       nil
     end
 
+    def request_textdocument_codeaction(_, json_rpc_message)
+      file_uri = json_rpc_message.params['textDocument']['uri']
+      content  = documents.document_content(file_uri)
+
+      case documents.document_type(file_uri)
+      when :manifest
+        PuppetLanguageServer::Manifest::CodeActionProvider.code_actions(
+          content,
+          file_uri,
+          json_rpc_message.params['range'],
+          json_rpc_message.params['context']
+        )
+      else
+        raise "Unable to provide code actions on #{file_uri}"
+      end
+    rescue StandardError => e
+      PuppetLanguageServer.log_message(:error, "(textDocument/codeAction) #{e}")
+      nil
+    end
+
     def request_textdocument_formatting(_, json_rpc_message)
       file_uri = json_rpc_message.params['textDocument']['uri']
       content  = documents.document_content(file_uri)

@@ -30,7 +30,7 @@ Metrics/BlockLength:
 # Offense count: 12
 # Configuration parameters: CountComments, CountAsOne.
 Metrics/ClassLength:
-  Max: 354
+  Max: 372
 
 # Offense count: 55
 # Configuration parameters: AllowedMethods, AllowedPatterns.
