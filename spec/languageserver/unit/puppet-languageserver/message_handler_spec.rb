@@ -833,6 +833,74 @@ describe 'PuppetLanguageServer::MessageHandler' do
       end
     end
 
+    # textDocument/codeAction - https://microsoft.github.io/language-server-protocol/specification#textDocument_codeAction
+    describe '.request_textdocument_codeaction' do
+      let(:request_rpc_method) { 'textDocument/codeAction' }
+      let(:file_uri) { MANIFEST_FILENAME }
+      let(:file_content) { "class example (\n  String $alpha,\n) {\n}\n" }
+      let(:code_action_range) { LSP.create_range(1, 0, 1, 15) }
+      let(:code_action_context) { { 'diagnostics' => [] } }
+      let(:request_params) { {
+        'textDocument' => {
+          'uri' => file_uri
+        },
+        'range' => code_action_range,
+        'context' => code_action_context
+      } }
+
+      before(:each) do
+        subject.documents.clear
+        subject.documents.set_document(file_uri, file_content, 0)
+      end
+
+      context 'for a file the server does not understand' do
+        let(:file_uri) { UNKNOWN_FILENAME }
+
+        it 'should log an error message' do
+          expect(PuppetLanguageServer).to receive(:log_message).with(:error,/Unable to provide code actions on/)
+          subject.request_textdocument_codeaction(connection_id, request_message)
+        end
+
+        it 'should reply with nil' do
+          expect(subject.request_textdocument_codeaction(connection_id, request_message)).to be_nil
+        end
+      end
+
+      context 'for a puppet manifest file' do
+        let(:file_uri) { MANIFEST_FILENAME }
+
+        it 'should call code_actions method on the Code Action Provider' do
+          expect(PuppetLanguageServer::Manifest::CodeActionProvider).to receive(:code_actions)
+            .with(file_content, file_uri, code_action_range, code_action_context).and_return('something')
+          subject.request_textdocument_codeaction(connection_id, request_message)
+        end
+
+        it 'should reply with the code actions for the undocumented class' do
+          result = subject.request_textdocument_codeaction(connection_id, request_message)
+
+          expect(result.map(&:title)).to eq([
+            "Document class 'example'",
+            'Add documentation for parameter $alpha'
+          ])
+        end
+
+        context 'and an error occurs while generating the code actions' do
+          before(:each) do
+            expect(PuppetLanguageServer::Manifest::CodeActionProvider).to receive(:code_actions).and_raise('MockError')
+          end
+
+          it 'should log an error message' do
+            expect(PuppetLanguageServer).to receive(:log_message).with(:error,/MockError/)
+            subject.request_textdocument_codeaction(connection_id, request_message)
+          end
+
+          it 'should reply with nil' do
+            expect(subject.request_textdocument_codeaction(connection_id, request_message)).to be_nil
+          end
+        end
+      end
+    end
+
     # textDocument/formatting - https://microsoft.github.io/language-server-protocol/specification#textDocument_formatting
     describe '.request_textdocument_formatting' do
       let(:request_rpc_method) { 'textDocument/formatting' }
