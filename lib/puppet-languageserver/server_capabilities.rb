@@ -19,6 +19,7 @@ module PuppetLanguageServer
           'triggerCharacters' => ['>', '$', '[', '=']
         },
         'definitionProvider' => true,
+        'codeActionProvider' => code_action_provider_options,
         'documentFormattingProvider' => true,
         'documentSymbolProvider' => true,
         'workspaceSymbolProvider' => true,
@@ -29,6 +30,12 @@ module PuppetLanguageServer
       value['documentOnTypeFormattingProvider'] = document_on_type_formatting_options if options[:documentOnTypeFormattingProvider]
       value['foldingRangeProvider'] = folding_range_provider_options if options[:foldingRangeProvider]
       value
+    end
+
+    def self.code_action_provider_options
+      {
+        'codeActionKinds' => [LSP::CodeActionKind::QUICKFIX]
+      }
     end
 
     def self.document_on_type_formatting_options
