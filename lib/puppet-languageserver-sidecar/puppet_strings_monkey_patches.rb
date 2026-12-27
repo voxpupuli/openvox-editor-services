@@ -5,7 +5,7 @@ module YARD
   class Logger
     # Suppress ANY output
     def self.instance(_pipe = $stdout)
-      @logger ||= new(nil)
+      @logger ||= new(File.open(File::NULL, 'w'))
     end
 
     # Suppress ANY progress indicators

@@ -14,6 +14,14 @@ describe 'PuppetLanguageServerSidecar' do
     let(:subject) { PuppetLanguageServerSidecar::PuppetStringsHelper::Helper.new }
     let(:cache) { nil }
 
+    describe 'YARD logger' do
+      it 'does not raise when YARD prints log output' do
+        YARD::Logger.instance_variable_set(:@logger, nil)
+
+        expect { YARD::Logger.instance.print('suppressed output') }.not_to raise_error
+      end
+    end
+
     # Data Types
     context 'Given a Puppet Data Type' do
       let(:fixture_filepath) { File.join($fixtures_dir, 'real_agent', 'cache', 'lib', 'puppet', 'datatypes', 'cachedatatype.rb') }
